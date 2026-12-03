@@ -374,7 +374,7 @@ Compute the synthetic diff-in-diff estimate (Algorithm 1 of Arkhangelsky et al. 
 - `eta_lambda`: regularization for lambda. Default: 1e-6.
 - `omega_intercept`, `lambda_intercept`: whether to demean when estimating weights.
 - `omega`, `lambda`, `beta`: optional pre-specified values.
-- `min_decrease`: convergence tolerance.
+- `min_decrease`: convergence tolerance. Defaults to 1e-5 times the estimated noise scale.
 - `max_iter`: maximum iterations.
 - `do_sparsify`: whether to sparsify weights. Default: true.
 - `max_iter_pre_sparsify`: iterations before sparsification. Default: 100.
@@ -389,7 +389,7 @@ function synthdid_estimate(Y::Matrix{Float64}, N0::Int, T0::Int;
                            omega::Union{Nothing,Vector{Float64}} = nothing,
                            lambda::Union{Nothing,Vector{Float64}} = nothing,
                            beta::Union{Nothing,Vector{Float64}} = nothing,
-                           min_decrease::Float64 = 1e-5,
+                           min_decrease::Union{Nothing,Float64} = nothing,
                            max_iter::Int = 10000,
                            do_sparsify::Bool = true,
                            max_iter_pre_sparsify::Int = 100,
