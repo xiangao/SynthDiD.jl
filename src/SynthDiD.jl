@@ -642,11 +642,12 @@ function bootstrap_sample(est::SynthDiDEstimate, replications::Int)
         if n0_boot == 0 || n0_boot == N
             continue
         end
-        omega_boot = sum_normalize(ω[sort(ind[ind .<= N0])])
+        omega_boot = opts.update_omega ? nothing : sum_normalize(ω[ind[ind .<= N0]])
         try
             est_boot = synthdid_estimate(Y[ind, :], n0_boot, T0;
                                          X = size(X, 3) == 0 ? nothing : X[ind, :, :],
                                          omega=omega_boot,
+                                         lambda=opts.update_lambda ? nothing : est.weights.lambda,
                                          beta = isempty(β) ? nothing : β,
                                          zeta_omega=opts.zeta_omega,
                                          zeta_lambda=opts.zeta_lambda,

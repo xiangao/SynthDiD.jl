@@ -260,3 +260,22 @@ using DataFrames
         @test isempty(τ2.weights.beta)
     end
 end
+
+using SynthDiD, Random, Statistics
+@testset "DiD bootstrap refits the same estimator" begin
+    Random.seed!(42)
+    Y=randn(10,8)
+    N0=6; T0=5; B=80
+    est=did_estimate(Y,N0,T0)
+    Random.seed!(123)
+    pkg=SynthDiD.bootstrap_sample(est,B)
+    Random.seed!(123)
+    ref=Float64[]
+    while length(ref)<B
+      ix=sort(rand(1:size(Y,1),size(Y,1)))
+      nc=count(<=(N0),ix)
+      0<nc<length(ix) || continue
+      push!(ref,did_estimate(Y[ix,:],nc,T0).estimate)
+    end
+    @test pkg ≈ ref
+end
