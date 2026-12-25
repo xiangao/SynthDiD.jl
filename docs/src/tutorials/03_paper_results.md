@@ -4,7 +4,9 @@
 CurrentModule = SynthDiD
 ```
 
-This tutorial reproduces the package's main Proposition 99 estimates and a simple placebo exercise in the style of the original Synthetic Difference-in-Differences paper.
+How much did cigarette sales fall in California with Proposition 99? We’ll reproduce the
+main estimates in the package and try a placebo exercise as in the original Synthetic
+Difference-in-Differences paper.
 
 ## Setup
 
@@ -78,7 +80,7 @@ println(time_weights)
 
 ## Placebo Simulations
 
-A basic placebo routine can be used to summarize how noisy the estimator is under resampling from the donor pool:
+Let’s resample the donor states. How much does the estimate vary from sample to sample?
 
 ```@example paper
 function run_placebo_sims(Y, N0, T0; n_sims=100)
@@ -137,4 +139,6 @@ nothing
 
 ## Interpretation
 
-Across these examples, SDiD produces a more conservative estimate than synthetic control and a much smaller effect than plain DiD, reflecting the balance obtained by jointly choosing unit and time weights.
+Here we get a smaller effect with SDiD than with synthetic control and a much smaller one
+than with ordinary DiD. With SDiD we used both the state weights and the time weights to get
+balance.

@@ -93,8 +93,8 @@ end
 """
     california_prop99()
 
-Load the California Proposition 99 dataset (Abadie, Diamond & Hainmueller 2010).
-Returns a DataFrame with columns: State, Year, PacksPerCapita, treated.
+For the California Proposition 99 example we use the data of Abadie, Diamond & Hainmueller
+(2010). In the DataFrame we have State, Year, PacksPerCapita and treated.
 """
 function california_prop99()
     datapath = joinpath(@__DIR__, "..", "data", "california_prop99.csv")
@@ -186,7 +186,7 @@ function contract3(X::Array{Float64, 3}, beta::Vector{Float64})
 end
 
 """
-Collapse Y to (N0+1) × (T0+1) by averaging treated rows and post-treatment columns.
+Say we have three treated states. We replace their three rows in Y by their average. We do the same for all the columns after treatment. We now have (N0+1) × (T0+1) entries.
 """
 function collapsed_form(Y::Matrix{Float64}, N0::Int, T0::Int)
     N, T = size(Y)
@@ -498,7 +498,7 @@ end
 """
     sc_estimate(Y, N0, T0; kwargs...)
 
-Synthetic control estimator. Uses zero time weights and no unit intercept.
+What if we put zero weight on all the pre-treatment dates in the time adjustment and leave out the unit intercept? We get the synthetic control estimate.
 """
 function sc_estimate(Y::Matrix{Float64}, N0::Int, T0::Int;
                      eta_omega::Float64 = 1e-6, kwargs...)
@@ -526,7 +526,7 @@ end
 """
     effect_curve(est::SynthDiDEstimate)
 
-Return the per-period treatment effect curve that was averaged to produce the estimate.
+We averaged over the dates after treatment to get one estimate. Here we get back the individual estimates we averaged.
 """
 function effect_curve(est::SynthDiDEstimate)
     Y = est.setup.Y
